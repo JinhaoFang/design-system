@@ -1,0 +1,117 @@
+{
+  "system": "cyanotype",
+  "carrier": "web",
+  "concept": "这一页是一次退潮：首屏一张感光纸当场晒成蓝，往下读就是水面往下退，七张晒版挂在各自被采到的潮高上从水里露出来，最后一张纸留着没晒，等读者自己把光挡住。",
+  "images": {
+    "hero": {
+      "brief": "首屏的整张晒版：普鲁士蓝的刷痕纸面，右侧一枝铜藻的白色影印。",
+      "alt": "铜藻的蓝晒影印"
+    },
+    "hero-tall": {
+      "brief": "首屏晒版的竖幅版本，供手机宽度使用。",
+      "alt": "铜藻的蓝晒影印"
+    },
+    "blank": {
+      "brief": "一张刷好感光液、尚未曝光的黄绿色纸，四周是刷痕。",
+      "alt": "还没有晒的感光纸"
+    },
+    "plate-zicai": {
+      "brief": "坛紫菜（Neoporphyra haitanensis）的蓝晒影印，原大，带刷痕边。",
+      "alt": "坛紫菜的蓝晒影印：一张起皱的薄膜"
+    },
+    "plate-hutai": {
+      "brief": "浒苔（Ulva prolifera）的蓝晒影印，原大，带刷痕边。",
+      "alt": "浒苔的蓝晒影印：一束散开的细丝"
+    },
+    "plate-shichun": {
+      "brief": "石莼（Ulva lactuca）的蓝晒影印，原大，带刷痕边。",
+      "alt": "石莼的蓝晒影印：半透明的波状叶片"
+    },
+    "plate-shuweizao": {
+      "brief": "鼠尾藻（Sargassum thunbergii）的蓝晒影印，原大，带刷痕边。",
+      "alt": "鼠尾藻的蓝晒影印：几条细长的鼠尾状分枝"
+    },
+    "plate-shihuacai": {
+      "brief": "石花菜（Gelidium amansii）的蓝晒影印，原大，带刷痕边。",
+      "alt": "石花菜的蓝晒影印：极细的羽状分枝铺成扇形"
+    },
+    "plate-shanhuzao": {
+      "brief": "珊瑚藻（Corallina officinalis）的蓝晒影印，原大，带刷痕边。",
+      "alt": "珊瑚藻的蓝晒影印：一节一节的羽状小枝"
+    },
+    "plate-qundaicai": {
+      "brief": "裙带菜（Undaria pinnatifida）的蓝晒影印，原大，带刷痕边。",
+      "alt": "裙带菜的蓝晒影印：带中肋的羽裂叶片"
+    },
+    "step-1": {
+      "brief": "晒印第 1 步「涂」时纸面的状态。",
+      "alt": "第 1 步「涂」"
+    },
+    "step-2": {
+      "brief": "晒印第 2 步「铺」时纸面的状态。",
+      "alt": "第 2 步「铺」"
+    },
+    "step-3": {
+      "brief": "晒印第 3 步「晒」时纸面的状态。",
+      "alt": "第 3 步「晒」"
+    },
+    "step-4": {
+      "brief": "晒印第 4 步「洗」时纸面的状态。",
+      "alt": "第 4 步「洗」"
+    },
+    "step-5": {
+      "brief": "晒印第 5 步「晾」时纸面的状态。",
+      "alt": "第 5 步「晾」"
+    }
+  },
+  "sequence": [
+    {
+      "custom": {
+        "file": "fragments/kaipian.html"
+      },
+      "serves": "首屏与第一处高光：一张感光纸实时曝光、水洗，标题随水线由墨色翻成纸白。"
+    },
+    {
+      "custom": {
+        "file": "fragments/yuanqi.html"
+      },
+      "serves": "安静的阅读段：为什么不拍照，而让海藻自己挡住光。"
+    },
+    {
+      "custom": {
+        "file": "fragments/chaowei.html"
+      },
+      "serves": "蓝图式的潮位曲线：三个潮带和下礁的三个小时标在同一条线上。"
+    },
+    {
+      "custom": {
+        "file": "fragments/poumian.html"
+      },
+      "serves": "作品概念的主体：一把潮高尺贯穿全段，晒版挂在采集高度上，吸附的水面随滚动下退，内容从水里露出来。"
+    },
+    {
+      "custom": {
+        "file": "fragments/shaiyin.html"
+      },
+      "serves": "晒印五步：同一张纸的五种化学状态。"
+    },
+    {
+      "custom": {
+        "file": "fragments/shuzi.html"
+      },
+      "serves": "标本馆的数字和标本管理员的一句话。"
+    },
+    {
+      "custom": {
+        "file": "fragments/yaoqing.html"
+      },
+      "serves": "第二处高光：一张没晒的纸，读者用光标或手指挡光，当场晒出自己的影子，再收到大潮日的邀请。"
+    },
+    {
+      "custom": {
+        "file": "fragments/jiaozhu.html"
+      },
+      "serves": "页脚：当天的潮汐表、导航和虚构声明。"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+<style>
+:scope { position:relative; box-sizing:border-box; padding:var(--ds-space-9) var(--ds-space-8); background:var(--ds-color-paper-stain); color:var(--ds-color-prussian-deep); font-family:var(--ds-font-body); font-size:var(--ds-type-body); line-height:1.85; border-top:1px solid var(--ds-color-blue-mist); overflow:clip; -webkit-font-smoothing:antialiased; }
+:scope * { box-sizing:border-box; }
+p,nav,a { margin:0; padding:0; font-weight:400; }
+p { text-wrap:pretty; }
+a { color:var(--ds-color-prussian-deep); text-decoration:none; border-bottom:1px solid var(--ds-color-blue-mist); padding-bottom:var(--ds-space-1); }
+a:hover, a:focus-visible { border-bottom-color:var(--ds-color-prussian); }
+a:focus-visible { outline:2px solid var(--ds-color-prussian); outline-offset:var(--ds-space-1); }
+.wrap { position:relative; max-width:1184px; margin:0 auto; }
+.grid { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); column-gap:var(--ds-space-6); row-gap:var(--ds-space-6); align-items:start; }
+.col-brand { grid-column:1 / span 4; display:grid; gap:var(--ds-space-3); }
+.brand { font-family:var(--ds-font-display); font-size:var(--ds-type-head); line-height:1.25; color:var(--ds-color-prussian-deep); }
+.stamp { font-family:var(--ds-font-mono); font-size:var(--ds-type-caption); letter-spacing:.08em; color:var(--ds-color-prussian); }
+.links { grid-column:5 / span 4; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:var(--ds-space-5); row-gap:var(--ds-space-3); align-items:start; font-size:var(--ds-type-note); }
+.links a { justify-self:start; }
+.legal { grid-column:9 / span 4; font-size:var(--ds-type-note); line-height:1.8; color:var(--ds-color-prussian); }
+@media (max-width:860px) {
+ :scope { padding:var(--ds-space-8) var(--ds-space-5); }
+ .grid { grid-template-columns:1fr; }
+ .col-brand, .links, .legal { grid-column:auto; }
+ .brand { font-size:var(--ds-type-sub); }
+}
+</style><div class="wrap"><div class="grid"><div class="col-brand"><p class="brand">{{ slots.brand }}</p><p class="stamp">ARCHIVE · CYANOTYPE RECORD</p></div>{% if slots.links %}<nav class="links">{% for link in slots.links %}<a href="#top">{{ link }}</a>{% endfor %}</nav>{% endif %}{% if slots.legal %}<p class="legal">{{ slots.legal }}</p>{% endif %}</div></div>

@@ -1,0 +1,398 @@
+{
+  "color": {
+    "$type": "color",
+    "paper": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.9547,
+          0.0137,
+          93
+        ],
+        "hex": "#f3f0e6"
+      }
+    },
+    "paper-stain": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.9263,
+          0.008,
+          216.6
+        ],
+        "hex": "#e1e8ea"
+      }
+    },
+    "prussian": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.3548,
+          0.103,
+          255.7
+        ],
+        "hex": "#0f3b70"
+      }
+    },
+    "prussian-deep": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.2713,
+          0.0703,
+          254.2
+        ],
+        "hex": "#0a2748"
+      }
+    },
+    "blue": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.5021,
+          0.1151,
+          251.8
+        ],
+        "hex": "#2b66a3"
+      }
+    },
+    "blue-pale": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.7519,
+          0.0617,
+          246.4
+        ],
+        "hex": "#8fb3d4"
+      }
+    },
+    "blue-mist": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.871,
+          0.0277,
+          244.7
+        ],
+        "hex": "#c6d7e6"
+      }
+    },
+    "sensitizer": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.833,
+          0.1461,
+          111.3
+        ],
+        "hex": "#ccd155"
+      }
+    },
+    "sensitizer-deep": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.7143,
+          0.1331,
+          112.8
+        ],
+        "hex": "#a4ab3c"
+      }
+    },
+    "slate": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.5437,
+          0.0348,
+          203.8
+        ],
+        "hex": "#587679"
+      }
+    },
+    "accent": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.833,
+          0.1461,
+          111.3
+        ],
+        "hex": "#ccd155"
+      }
+    },
+    "water": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.5021,
+          0.1151,
+          251.8
+        ],
+        "hex": "#2b66a3",
+        "alpha": 0.13
+      }
+    },
+    "paper-veil": {
+      "$value": {
+        "colorSpace": "oklch",
+        "components": [
+          0.9547,
+          0.0137,
+          93
+        ],
+        "hex": "#f3f0e6",
+        "alpha": 0.72
+      }
+    }
+  },
+  "font": {
+    "$type": "fontFamily",
+    "body": {
+      "$value": [
+        "EB Garamond",
+        "Noto Serif SC"
+      ],
+      "$extensions": {
+        "io.github.jinhaofang.design-system": {
+          "fontId": "eb-garamond-400"
+        }
+      }
+    },
+    "cjk": {
+      "$value": [
+        "Noto Serif SC"
+      ],
+      "$extensions": {
+        "io.github.jinhaofang.design-system": {
+          "fontId": "noto-serif-sc-400"
+        }
+      }
+    },
+    "display": {
+      "$value": [
+        "EB Garamond",
+        "Zhuque Fangsong"
+      ],
+      "$extensions": {
+        "io.github.jinhaofang.design-system": {
+          "fontId": "zhuque-fangsong-400"
+        }
+      }
+    },
+    "italic": {
+      "$value": [
+        "EB Garamond",
+        "Zhuque Fangsong"
+      ],
+      "$extensions": {
+        "io.github.jinhaofang.design-system": {
+          "fontId": "eb-garamond-400-italic"
+        }
+      }
+    },
+    "mono": {
+      "$value": [
+        "IBM Plex Mono",
+        "Zhuque Fangsong"
+      ],
+      "$extensions": {
+        "io.github.jinhaofang.design-system": {
+          "fontId": "ibm-plex-mono-400"
+        }
+      }
+    }
+  },
+  "easing": {
+    "$type": "cubicBezier",
+    "expose": {
+      "$value": [
+        0.4,
+        0,
+        0.1,
+        1
+      ]
+    },
+    "wash": {
+      "$value": [
+        0.65,
+        0,
+        0.35,
+        1
+      ]
+    },
+    "fix": {
+      "$value": [
+        0.2,
+        0,
+        0,
+        1
+      ]
+    },
+    "linear": {
+      "$value": [
+        0,
+        0,
+        1,
+        1
+      ]
+    }
+  },
+  "ratio": {
+    "$type": "number",
+    "type": {
+      "caption": {
+        "$value": 0.72
+      },
+      "note": {
+        "$value": 0.84
+      },
+      "body": {
+        "$value": 1
+      },
+      "lead": {
+        "$value": 1.24
+      },
+      "sub": {
+        "$value": 1.6
+      },
+      "head": {
+        "$value": 2.4
+      },
+      "title": {
+        "$value": 3.6
+      },
+      "display": {
+        "$value": 5.4
+      },
+      "colossal": {
+        "$value": 8.4
+      }
+    },
+    "space": {
+      "1": {
+        "$value": 0.5
+      },
+      "2": {
+        "$value": 1
+      },
+      "3": {
+        "$value": 1.5
+      },
+      "4": {
+        "$value": 2
+      },
+      "5": {
+        "$value": 3
+      },
+      "6": {
+        "$value": 4
+      },
+      "7": {
+        "$value": 6
+      },
+      "8": {
+        "$value": 8
+      },
+      "9": {
+        "$value": 12
+      },
+      "10": {
+        "$value": 16
+      },
+      "11": {
+        "$value": 22
+      },
+      "12": {
+        "$value": 30
+      }
+    },
+    "radius": {
+      "tag": {
+        "$value": 0.25
+      }
+    },
+    "duration": {
+      "touch": {
+        "$value": 4
+      },
+      "fix": {
+        "$value": 14
+      },
+      "wash": {
+        "$value": 30
+      },
+      "expose": {
+        "$value": 52
+      },
+      "sun": {
+        "$value": 110
+      }
+    },
+    "stagger": {
+      "line": {
+        "$value": 3
+      },
+      "plate": {
+        "$value": 8
+      }
+    }
+  },
+  "grain": {
+    "$type": "number",
+    "max": {
+      "$value": 0.06
+    }
+  },
+  "carrier": {
+    "web": {
+      "body": {
+        "$type": "dimension",
+        "$value": {
+          "value": 17,
+          "unit": "px"
+        }
+      },
+      "spaceUnit": {
+        "$type": "dimension",
+        "$value": {
+          "value": 8,
+          "unit": "px"
+        }
+      },
+      "durationBase": {
+        "$type": "duration",
+        "$value": {
+          "value": 40,
+          "unit": "ms"
+        }
+      }
+    }
+  },
+  "$extensions": {
+    "io.github.jinhaofang.design-system": {
+      "constraints": {
+        "lightAngleDeg": 90,
+        "grainMax": 0.06,
+        "accentBudget": 0.3,
+        "composition": {
+          "web": {
+            "jumpRate": [
+              3,
+              9
+            ],
+            "layoutRate": [
+              0.2,
+              0.96
+            ],
+            "imageRate": [
+              0.15,
+              0.96
+            ]
+          }
+        }
+      }
+    }
+  }
+}
