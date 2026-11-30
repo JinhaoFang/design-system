@@ -13,7 +13,7 @@ h2 { font-family:var(--ds-font-display); text-wrap:balance; font-feature-setting
 .body { grid-column:10 / span 3; font-size:var(--ds-type-body); line-height:1.85; color:var(--ds-color-prussian-deep); padding-bottom:var(--ds-space-2); }
 .plate { position:relative; padding:var(--ds-space-3); border:1px solid var(--ds-color-blue); }
 .plate img { width:100%; height:auto; }
-.plate-empty { min-height:360px; border:1px dashed var(--ds-color-blue); display:grid; place-items:center; padding:var(--ds-space-6); color:var(--ds-color-blue); font-family:var(--ds-font-mono); font-size:var(--ds-type-note); letter-spacing:.08em; }
+.plate-empty { min-height:var(--ds-space-12); border:1px dashed var(--ds-color-blue); display:grid; place-items:center; padding:var(--ds-space-6); color:var(--ds-color-blue); font-family:var(--ds-font-mono); font-size:var(--ds-type-note); letter-spacing:.08em; }
 .plate-meta { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; column-gap:var(--ds-space-4); margin-top:var(--ds-space-3); font-family:var(--ds-font-mono); font-size:var(--ds-type-caption); letter-spacing:.06em; line-height:1.7; color:var(--ds-color-blue); font-variant-numeric:tabular-nums; }
 .dim { position:relative; height:var(--ds-space-2); }
 .dim::before { content:""; position:absolute; left:0; right:0; top:var(--ds-space-1); height:1px; background:var(--ds-color-blue); }
@@ -27,6 +27,6 @@ h2 { font-family:var(--ds-font-display); text-wrap:balance; font-feature-setting
  .index { padding-top:0; }
  .heading { font-size:var(--ds-type-head); line-height:1.3; }
  .body { padding-bottom:0; }
- .plate-empty { min-height:200px; }
+ .plate-empty { min-height:var(--ds-space-11); }
 }
-</style><div class="wrap"><div class="head"><p class="index" data-ds-enter="fade" data-ds-order="0" data-ds-step="fix" data-ds-ease="fix">02　方案</p><h2 class="heading" data-ds-enter="fade" data-ds-order="1" data-ds-step="fix" data-ds-ease="fix">{{ slots.heading }}</h2><p class="body" data-ds-enter="fade" data-ds-order="2" data-ds-step="fix" data-ds-ease="fix">{{ slots.body }}</p></div><figure class="plate" data-ds-enter="fade" data-ds-order="3" data-ds-step="expose" data-ds-ease="expose">{% if slots.visual %}{{ slots.visual }}{% else %}<div class="plate-empty">PLATE 03 · OVERVIEW</div>{% endif %}<figcaption class="plate-meta"><span>FIG. 03 · OVERVIEW</span><span class="dim" aria-hidden="true" data-ds-enter="draw-x" data-ds-order="1" data-ds-step="wash" data-ds-ease="wash"><i></i><i></i></span><span>SCALE 1:1 · PRUSSIAN BLUE</span></figcaption></figure></div>
+</style><div class="wrap"><div class="head"><p class="index" data-ds-enter="fade" data-ds-order="0" data-ds-step="fix" data-ds-ease="fix">02　方案</p><h2 class="heading" data-ds-enter="fade" data-ds-order="1" data-ds-step="fix" data-ds-ease="fix">{{ slots.heading }}</h2>{% unless slots.body.html contains '></span>' %}<p class="body" data-ds-enter="fade" data-ds-order="2" data-ds-step="fix" data-ds-ease="fix">{{ slots.body }}</p>{% endunless %}</div><figure class="plate" data-ds-enter="fade" data-ds-order="3" data-ds-step="expose" data-ds-ease="expose">{% if slots.visual.html contains '<img' %}{{ slots.visual }}{% else %}<div class="plate-empty">PLATE 03 · OVERVIEW</div>{% endif %}<figcaption class="plate-meta"><span>FIG. 03 · OVERVIEW</span><span class="dim" aria-hidden="true" data-ds-enter="draw-x" data-ds-order="1" data-ds-step="wash" data-ds-ease="wash"><i></i><i></i></span><span>SCALE 1:1 · PRUSSIAN BLUE</span></figcaption></figure></div>

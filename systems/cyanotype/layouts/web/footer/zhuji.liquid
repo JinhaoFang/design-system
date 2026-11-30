@@ -20,4 +20,4 @@ a:focus-visible { outline:2px solid var(--ds-color-prussian); outline-offset:var
  .col-brand, .links, .legal { grid-column:auto; }
  .brand { font-size:var(--ds-type-sub); }
 }
-</style><div class="wrap"><div class="grid"><div class="col-brand"><p class="brand">{{ slots.brand }}</p><p class="stamp">ARCHIVE · CYANOTYPE RECORD</p></div>{% if slots.links %}<nav class="links">{% for link in slots.links %}<a href="#top">{{ link }}</a>{% endfor %}</nav>{% endif %}{% if slots.legal %}<p class="legal">{{ slots.legal }}</p>{% endif %}</div></div>
+</style><div class="wrap"><div class="grid"><div class="col-brand"><p class="brand">{{ slots.brand }}</p><p class="stamp">ARCHIVE · CYANOTYPE RECORD</p></div>{% if slots.links.size > 0 %}<nav class="links">{% for link in slots.links %}<a href="#top">{{ link }}</a>{% endfor %}</nav>{% endif %}{% unless slots.legal.html contains '></span>' %}<p class="legal">{{ slots.legal }}</p>{% endunless %}</div></div>
