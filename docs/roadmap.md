@@ -33,6 +33,7 @@
 | PR #89 范例裁决与后续转化 | 用户 2026-11-08 批准 POLA 母亲节、Contra Labs，拒绝 QClay synex；拒绝条目保留裁决记录。先合并范例收录，再单独明确两个已批准案例的转化目标、题材和交付范围，经确认后实现和验收 | 各范例 `approval`、本文、PR #89 |
 | 两套新体系（spec #94） | 用户 11-11 核收通过油画网点（来自 Contra Labs）、色纸剪贴（来自 POLA），只交付网页；两套体系想要的「随滚动逐帧联动」按进入视口触发实现，用户决定暂不优化入场运行时 | 两套体系的 `acceptance.md`、PR #98 |
 | 蓝晒体系（spec #103） | 用户 2026-11-30 审阅「潮间带标本馆」成品后决定正式收入体系库（只交付网页，库里第 5 套种子体系、首套冷色单色深色满版体系）；补齐 16 种网页共享排法、测试内容 4 晒版与 5 蓝图标识，以及朱雀仿宋（`zhuque-fangsong-400`）SIL OFL-1.1 自动子集化 | `systems/cyanotype/acceptance.md`、`src/font-subset-licenses.json`、PR #109 |
+| 交互方法论与外部技能对标（2026-11-30） | 提炼《The Life of a Composer》组件与交互思考方法沉淀为仓内复用指南，并完成 `pablostanley/efecto-plugin` 一手源码调研；不另开独立 spec，分别作为第 1 阶段产品技能和第 2 阶段应用界面（ADR-0003）的直接输入 | `docs/design/interaction-craft.md`、`docs/research/pablo-stanley-efecto-plugin.md` |
 
 ## 进度
 

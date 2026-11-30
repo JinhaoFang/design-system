@@ -404,3 +404,4 @@ agent 把每条意见翻译成结构化的修改，并向需求方确认它作�
 - oil-oil/oil-ui，以及配套的 oil-oil/draw-ui、oil-oil/oil-motion
 - Leonxlnx/taste-skill
 - hugohe3/ppt-master
+- pablostanley/efecto-plugin：AI 设计技能包与 MCP 工具集（三类载体技能、质量审计闭环与主题令牌，调研见 `docs/research/pablo-stanley-efecto-plugin.md`）
