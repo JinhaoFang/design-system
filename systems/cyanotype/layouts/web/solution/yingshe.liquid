@@ -1,0 +1,27 @@
+<style>
+:scope { position:relative; box-sizing:border-box; padding:var(--ds-space-10) var(--ds-space-8); background:var(--ds-color-paper); color:var(--ds-color-prussian-deep); font-family:var(--ds-font-body); font-size:var(--ds-type-body); line-height:1.85; overflow:clip; -webkit-font-smoothing:antialiased; }
+:scope::after { content:""; position:absolute; inset:0; background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .06 0 0 0 0 .15 0 0 0 0 .28 0 0 0 .9 -.25'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"); opacity:var(--ds-grain-max); mix-blend-mode:multiply; pointer-events:none; z-index:5; }
+:scope * { box-sizing:border-box; }
+h2,p,figure,figcaption { margin:0; padding:0; font-weight:400; }
+img { display:block; max-width:100%; height:auto; }
+p { text-wrap:pretty; }
+h2 { font-family:var(--ds-font-display); text-wrap:balance; font-feature-settings:"palt" 0; }
+.wrap { position:relative; max-width:1184px; margin:0 auto; }
+.spread { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); column-gap:var(--ds-space-6); row-gap:var(--ds-space-7); align-items:end; }
+.visual { grid-column:1 / span 7; }
+.visual img { width:100%; height:auto; }
+.empty-plate { min-height:var(--ds-space-12); background:var(--ds-color-prussian); color:var(--ds-color-blue-pale); display:grid; place-items:center; padding:var(--ds-space-6); font-family:var(--ds-font-mono); font-size:var(--ds-type-note); letter-spacing:.08em; }
+.cap { display:flex; justify-content:space-between; gap:var(--ds-space-4); padding-top:var(--ds-space-3); margin-top:var(--ds-space-4); border-top:1px solid var(--ds-color-blue-mist); font-family:var(--ds-font-mono); font-size:var(--ds-type-caption); letter-spacing:.06em; color:var(--ds-color-blue); font-variant-numeric:tabular-nums; }
+.copy { grid-column:9 / span 4; display:grid; gap:var(--ds-space-5); align-content:end; padding-bottom:var(--ds-space-5); }
+.index { font-family:var(--ds-font-mono); font-size:var(--ds-type-note); letter-spacing:.08em; color:var(--ds-color-blue); }
+.heading { font-size:var(--ds-type-head); line-height:1.32; color:var(--ds-color-prussian-deep); }
+.rule { height:1px; background:var(--ds-color-blue); }
+.body { font-size:var(--ds-type-body); line-height:1.85; color:var(--ds-color-prussian-deep); }
+@media (max-width:860px) {
+ :scope { padding:var(--ds-space-9) var(--ds-space-5); }
+ .spread { grid-template-columns:1fr; }
+ .visual, .copy { grid-column:auto; padding-bottom:0; }
+ .heading { font-size:var(--ds-type-sub); line-height:1.4; }
+ .empty-plate { min-height:var(--ds-space-11); }
+}
+</style><div class="wrap"><div class="spread"><figure class="visual" data-ds-enter="fade" data-ds-order="0" data-ds-step="expose" data-ds-ease="expose">{% if slots.visual.html contains '<img' %}{{ slots.visual }}{% else %}<div class="empty-plate">PLATE 02 · CONTACT PRINT</div>{% endif %}<figcaption class="cap"><span>FIG. 02</span><span>CONTACT EXPOSURE</span></figcaption></figure><div class="copy"><p class="index" data-ds-enter="fade" data-ds-order="1" data-ds-step="fix" data-ds-ease="fix">02　方案</p><h2 class="heading" data-ds-enter="fade" data-ds-order="2" data-ds-step="fix" data-ds-ease="fix">{{ slots.heading }}</h2><div class="rule" data-ds-enter="draw-x" data-ds-order="2" data-ds-step="wash" data-ds-ease="wash"></div>{% unless slots.body.html contains '></span>' %}<p class="body" data-ds-enter="fade" data-ds-order="3" data-ds-step="fix" data-ds-ease="fix">{{ slots.body }}</p>{% endunless %}</div></div></div>

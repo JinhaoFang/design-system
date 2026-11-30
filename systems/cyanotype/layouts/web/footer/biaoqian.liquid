@@ -1,0 +1,24 @@
+<style>
+:scope { position:relative; box-sizing:border-box; padding:var(--ds-space-7) var(--ds-space-8) var(--ds-space-8); background:var(--ds-color-paper); color:var(--ds-color-prussian-deep); font-family:var(--ds-font-body); font-size:var(--ds-type-body); line-height:1.85; border-top:1px solid var(--ds-color-blue-mist); overflow:clip; -webkit-font-smoothing:antialiased; }
+:scope::after { content:""; position:absolute; inset:0; background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .06 0 0 0 0 .15 0 0 0 0 .28 0 0 0 .9 -.25'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"); opacity:var(--ds-grain-max); mix-blend-mode:multiply; pointer-events:none; z-index:5; }
+:scope * { box-sizing:border-box; }
+p,nav,a { margin:0; padding:0; font-weight:400; }
+p { text-wrap:pretty; }
+a { color:var(--ds-color-prussian-deep); text-decoration:none; border-bottom:1px solid var(--ds-color-blue-mist); padding-bottom:var(--ds-space-1); }
+a:hover, a:focus-visible { border-bottom-color:var(--ds-color-prussian); }
+a:focus-visible { outline:2px solid var(--ds-color-prussian); outline-offset:var(--ds-space-1); }
+.wrap { position:relative; max-width:1184px; margin:0 auto; }
+.grid { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); column-gap:var(--ds-space-5); row-gap:var(--ds-space-5); align-items:baseline; }
+.brand { grid-column:1 / span 3; display:grid; gap:var(--ds-space-2); }
+.brand-name { font-family:var(--ds-font-display); font-size:var(--ds-type-sub); line-height:1.3; color:var(--ds-color-prussian-deep); }
+.stamp { font-family:var(--ds-font-mono); font-size:var(--ds-type-caption); letter-spacing:.08em; line-height:1.7; color:var(--ds-color-blue); font-variant-numeric:tabular-nums; }
+.links { grid-column:4 / span 8; display:flex; flex-wrap:wrap; align-items:baseline; column-gap:var(--ds-space-5); row-gap:var(--ds-space-3); }
+.links a { font-family:var(--ds-font-mono); font-size:var(--ds-type-note); letter-spacing:.04em; line-height:1.7; white-space:nowrap; }
+.legal { grid-column:4 / span 8; font-size:var(--ds-type-caption); line-height:1.8; color:var(--ds-color-blue); }
+@media (max-width:860px) {
+ :scope { padding:var(--ds-space-7) var(--ds-space-5) var(--ds-space-8); }
+ .grid { grid-template-columns:1fr; row-gap:var(--ds-space-5); }
+ .brand, .links, .legal { grid-column:auto; }
+ .brand-name { font-size:var(--ds-type-lead); }
+}
+</style><div class="wrap"><div class="grid"><div class="brand" data-ds-enter="fade" data-ds-order="0" data-ds-step="fix" data-ds-ease="fix"><p class="brand-name">{{ slots.brand }}</p><p class="stamp">ARCHIVE LABEL · CYANOTYPE</p></div>{% if slots.links.size > 0 %}<nav class="links" data-ds-enter="fade" data-ds-order="1" data-ds-step="fix" data-ds-ease="fix">{% for link in slots.links %}<a href="#top">{{ link }}</a>{% endfor %}</nav>{% endif %}{% unless slots.legal.html contains '></span>' %}<p class="legal" data-ds-enter="fade" data-ds-order="2" data-ds-step="fix" data-ds-ease="fix">{{ slots.legal }}</p>{% endunless %}</div></div>

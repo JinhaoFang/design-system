@@ -1,0 +1,35 @@
+<style>
+:scope { position:relative; box-sizing:border-box; padding:var(--ds-space-10) var(--ds-space-8); background:var(--ds-color-paper); color:var(--ds-color-prussian-deep); font-family:var(--ds-font-body); font-size:var(--ds-type-body); line-height:1.85; overflow:clip; -webkit-font-smoothing:antialiased; }
+:scope::after { content:""; position:absolute; inset:0; background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .06 0 0 0 0 .15 0 0 0 0 .28 0 0 0 .9 -.25'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"); opacity:var(--ds-grain-max); mix-blend-mode:multiply; pointer-events:none; z-index:5; }
+:scope * { box-sizing:border-box; }
+h2,h3,p,ol,li { margin:0; padding:0; font-weight:400; }
+ol { list-style:none; }
+p,li { text-wrap:pretty; }
+h2,h3 { font-family:var(--ds-font-display); text-wrap:balance; font-feature-settings:"palt" 0; }
+.wrap { position:relative; max-width:1184px; margin:0 auto; }
+.grid { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); column-gap:var(--ds-space-6); row-gap:var(--ds-space-7); align-items:start; }
+.intro { grid-column:1 / span 4; display:grid; gap:var(--ds-space-5); align-content:start; }
+.index { font-family:var(--ds-font-mono); font-size:var(--ds-type-note); letter-spacing:.08em; line-height:1.7; color:var(--ds-color-blue); font-variant-numeric:tabular-nums; }
+.heading { font-size:var(--ds-type-head); line-height:1.32; color:var(--ds-color-prussian-deep); }
+.overview { display:grid; gap:var(--ds-space-2); }
+.overview-cap { padding-bottom:var(--ds-space-3); border-bottom:1px solid var(--ds-color-blue); font-family:var(--ds-font-mono); font-size:var(--ds-type-caption); letter-spacing:.08em; line-height:1.7; color:var(--ds-color-blue); font-variant-numeric:tabular-nums; }
+.map { display:grid; }
+.map li { display:grid; grid-template-columns:var(--ds-space-5) minmax(0,1fr); column-gap:var(--ds-space-3); align-items:baseline; padding:var(--ds-space-2) 0; border-bottom:1px solid var(--ds-color-blue-mist); font-family:var(--ds-font-mono); font-size:var(--ds-type-note); letter-spacing:.04em; line-height:1.7; color:var(--ds-color-blue); }
+.map .n { font-variant-numeric:tabular-nums; }
+.steps { grid-column:6 / span 7; display:grid; }
+.step { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,3fr); column-gap:var(--ds-space-5); row-gap:var(--ds-space-2); align-items:baseline; padding:var(--ds-space-5) 0; border-top:1px solid var(--ds-color-blue-mist); }
+.step:last-child { border-bottom:1px solid var(--ds-color-blue-mist); }
+.tag { display:inline-block; justify-self:start; font-family:var(--ds-font-mono); font-size:var(--ds-type-note); letter-spacing:.08em; line-height:1.7; color:var(--ds-color-blue); font-variant-numeric:tabular-nums; }
+.step:first-child .tag { background:var(--ds-color-sensitizer); color:var(--ds-color-prussian-deep); padding:var(--ds-space-1) var(--ds-space-3); border-radius:var(--ds-radius-tag); }
+.step-title { font-size:var(--ds-type-sub); line-height:1.4; color:var(--ds-color-prussian-deep); }
+.step-note { font-size:var(--ds-type-body); line-height:1.8; color:var(--ds-color-blue); }
+@media (max-width:860px) {
+ :scope { padding:var(--ds-space-9) var(--ds-space-5); }
+ .grid { grid-template-columns:1fr; row-gap:var(--ds-space-7); }
+ .intro, .steps { grid-column:auto; }
+ .intro { gap:var(--ds-space-4); }
+ .heading { font-size:var(--ds-type-sub); line-height:1.4; }
+ .step { grid-template-columns:1fr; padding:var(--ds-space-4) 0; }
+ .step-title { font-size:var(--ds-type-lead); }
+}
+</style><div class="wrap"><div class="grid"><div class="intro"><p class="index" data-ds-enter="fade" data-ds-order="0" data-ds-step="fix" data-ds-ease="fix">04　工序</p><h2 class="heading" data-ds-enter="fade" data-ds-order="1" data-ds-step="fix" data-ds-ease="fix">{{ slots.heading }}</h2>{% if slots.steps.size > 0 %}<div class="overview" data-ds-enter="fade" data-ds-order="2" data-ds-step="fix" data-ds-ease="fix"><p class="overview-cap">SEQUENCE · {{ slots.steps.size }} STEPS</p><ol class="map">{% for step in slots.steps %}<li><span class="n">0{{ forloop.index }}</span><span>{{ step }}</span></li>{% endfor %}</ol></div>{% endif %}</div>{% if slots.steps.size > 0 %}<ol class="steps" data-ds-stagger="line">{% for step in slots.steps %}<li class="step" data-ds-enter="fade" data-ds-order="{{ forloop.index0 }}" data-ds-step="fix" data-ds-ease="fix"><span class="tag">STEP 0{{ forloop.index }}</span><h3 class="step-title">{{ step }}</h3>{% if slots.stepNotes.size > forloop.index0 %}<p class="step-note">{{ slots.stepNotes[forloop.index0] }}</p>{% endif %}</li>{% endfor %}</ol>{% endif %}</div></div>

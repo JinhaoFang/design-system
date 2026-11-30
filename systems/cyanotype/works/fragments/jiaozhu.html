@@ -1,0 +1,53 @@
+<style>
+:scope { position:relative; box-sizing:border-box; padding:var(--ds-space-10) var(--ds-space-8); background:var(--ds-color-paper); color:var(--ds-color-prussian-deep); font-family:var(--ds-font-body); font-size:var(--ds-type-body); line-height:1.85; overflow:clip; -webkit-font-smoothing:antialiased; }
+:scope::after { content:""; position:absolute; inset:0; background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .06 0 0 0 0 .15 0 0 0 0 .28 0 0 0 .9 -.25'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"); opacity:var(--ds-grain-max); mix-blend-mode:multiply; pointer-events:none; z-index:5; }
+:scope * { box-sizing:border-box; }
+h1,h2,h3,p,ul,ol,li,figure,figcaption,blockquote,dl,dt,dd { margin:0; padding:0; font-weight:400; }
+ul,ol { list-style:none; }
+img { display:block; max-width:100%; height:auto; }
+p,li,figcaption,blockquote { text-wrap:pretty; }
+h1,h2,h3 { font-family:var(--ds-font-display); text-wrap:balance; font-feature-settings:"palt" 0; }
+a { color:inherit; }
+.wrap { position:relative; max-width:1184px; margin:0 auto; }
+.m { font-family:var(--ds-font-mono); font-size:var(--ds-type-caption); letter-spacing:.06em; line-height:1.7; font-variant-numeric:tabular-nums; }
+.k { font-family:var(--ds-font-mono); font-size:var(--ds-type-note); letter-spacing:.08em; line-height:1.7; color:var(--ds-color-blue); font-variant-numeric:tabular-nums; }
+.i { font-family:var(--ds-font-italic); font-style:italic; }
+.t-title { font-size:var(--ds-type-title); line-height:1.22; letter-spacing:-.01em; }
+.t-head { font-size:var(--ds-type-head); line-height:1.32; }
+.t-sub { font-size:var(--ds-type-sub); line-height:1.45; font-family:var(--ds-font-display); }
+.lead { font-size:var(--ds-type-lead); line-height:1.8; }
+.btn { position:relative; display:inline-flex; align-items:center; gap:var(--ds-space-3); min-height:var(--ds-space-8); padding:0 var(--ds-space-6); border-radius:var(--ds-radius-tag); background:var(--ds-color-sensitizer); color:var(--ds-color-prussian-deep); font-family:var(--ds-font-display); font-size:var(--ds-type-lead); text-decoration:none; overflow:hidden; isolation:isolate; transition:color var(--ds-duration-fix) var(--ds-easing-wash); }
+.btn::before { content:""; position:absolute; inset:0; z-index:-1; background:var(--ds-color-prussian); clip-path:inset(0 0 100% 0); transition:clip-path var(--ds-duration-fix) var(--ds-easing-wash); }
+.btn:hover, .btn:focus-visible { color:var(--ds-color-paper); }
+.btn:hover::before, .btn:focus-visible::before { clip-path:inset(0); }
+.btn.on-blue::before { background:var(--ds-color-paper); }
+.btn.on-blue:hover, .btn.on-blue:focus-visible { color:var(--ds-color-prussian-deep); }
+.btn:focus-visible, a:focus-visible, button:focus-visible { outline:2px solid var(--ds-color-sensitizer); outline-offset:var(--ds-space-1); }
+.btn i { font-style:normal; font-family:var(--ds-font-mono); font-size:var(--ds-type-note); }
+@media (max-width:860px) {
+ :scope { padding:var(--ds-space-9) var(--ds-space-5); }
+ .t-title { font-size:var(--ds-type-head); line-height:1.3; }
+ .t-head { font-size:var(--ds-type-sub); line-height:1.4; }
+ .lead { font-size:var(--ds-type-body); }
+}
+@media (prefers-reduced-motion:reduce) { .btn, .btn::before { transition:none; } }
+
+:scope { padding-top:var(--ds-space-8); padding-bottom:var(--ds-space-8); background:var(--ds-color-paper-stain); }
+.grid { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); column-gap:var(--ds-space-5); row-gap:var(--ds-space-8); align-items:start; }
+.id { grid-column:1 / span 5; display:grid; gap:var(--ds-space-3); }
+.brand { font-family:var(--ds-font-display); font-size:var(--ds-type-head); line-height:1.2; }
+.sci { font-size:var(--ds-type-body); color:var(--ds-color-blue); }
+.tide { grid-column:7 / span 3; grid-row:1; display:grid; gap:var(--ds-space-1); font-size:var(--ds-type-note); }
+.tide li { display:flex; justify-content:space-between; gap:var(--ds-space-4); }
+.tide li:first-child { color:var(--ds-color-blue); margin-bottom:var(--ds-space-2); }
+.links { grid-column:11 / span 2; grid-row:1; display:grid; gap:var(--ds-space-1); font-size:var(--ds-type-note); }
+.links a { text-decoration:none; }
+.links a:hover { text-decoration:underline; text-underline-offset:.4em; text-decoration-thickness:1px; }
+.legal { grid-column:1 / -1; padding-top:var(--ds-space-5); border-top:1px solid var(--ds-color-blue-mist); font-size:var(--ds-type-caption); color:var(--ds-color-blue); }
+@media (max-width:860px) { .grid { display:block; } .grid > * + * { margin-top:var(--ds-space-7); } }
+</style><div class="wrap grid">
+<div class="id"><p class="brand">青屿海洋站<br>潮间带标本馆</p><p class="sci i">Qingyu Intertidal Herbarium</p></div>
+<ul class="tide m"><li><span>2027.05.08 潮汐</span><span>青屿</span></li><li><span>05:48 高潮</span><span>4.6 m</span></li><li><span>12:02 低潮</span><span>0.4 m</span></li><li><span>18:14 高潮</span><span>4.3 m</span></li></ul>
+<nav class="links m"><a href="#chaowei">潮汐</a><a href="#poumian">标本</a><a href="#shaiyin">晒印</a><a href="#yaoqing">大潮日</a></nav>
+<p class="legal m">青屿海洋站、文中人物、标本编号和潮汐数据均为虚构，用于展示蓝晒体系。海藻影印由生图模型绘制后，经本体系的感光着色器重新曝光、水洗。</p>
+</div>

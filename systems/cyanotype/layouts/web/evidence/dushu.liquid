@@ -1,0 +1,40 @@
+<style>
+:scope { position:relative; box-sizing:border-box; padding:var(--ds-space-11) var(--ds-space-8); background:var(--ds-color-prussian); color:var(--ds-color-paper); font-family:var(--ds-font-body); font-size:var(--ds-type-body); line-height:1.85; overflow:clip; -webkit-font-smoothing:antialiased; }
+:scope * { box-sizing:border-box; }
+h2,p,blockquote,dl,dt,dd { margin:0; padding:0; font-weight:400; }
+img { display:block; max-width:100%; height:auto; }
+p,blockquote { text-wrap:pretty; }
+h2 { font-family:var(--ds-font-display); text-wrap:balance; font-feature-settings:"palt" 0; }
+.strip { position:absolute; left:0; top:-1px; width:100%; height:var(--ds-space-5); fill:var(--ds-color-paper); pointer-events:none; }
+.strip.flip { top:auto; bottom:-1px; transform:scaleY(-1); }
+.wrap { position:relative; max-width:1184px; margin:0 auto; }
+.top { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); column-gap:var(--ds-space-5); row-gap:var(--ds-space-7); align-items:end; }
+.heading { grid-column:1 / span 2; font-family:var(--ds-font-mono); font-size:var(--ds-type-note); letter-spacing:.08em; color:var(--ds-color-blue-pale); align-self:start; padding-top:var(--ds-space-4); }
+.hero-stat { grid-column:3 / span 5; }
+.hero-val { display:block; font-family:var(--ds-font-display); font-size:var(--ds-type-colossal); line-height:.92; letter-spacing:-.03em; font-variant-numeric:lining-nums; color:var(--ds-color-paper); }
+.hero-lbl { display:block; margin-top:var(--ds-space-4); font-size:var(--ds-type-lead); color:var(--ds-color-blue-pale); }
+.rest { grid-column:9 / span 4; display:grid; }
+.stat-row { display:flex; justify-content:space-between; align-items:baseline; gap:var(--ds-space-4); padding:var(--ds-space-4) 0; border-top:1px solid var(--ds-color-blue-pale); }
+.stat-row:last-child { border-bottom:1px solid var(--ds-color-blue-pale); }
+.stat-val { font-family:var(--ds-font-display); font-size:var(--ds-type-head); line-height:1.1; font-variant-numeric:lining-nums; color:var(--ds-color-paper); }
+.stat-lbl { font-size:var(--ds-type-note); color:var(--ds-color-blue-pale); text-align:right; }
+.rule { height:1px; background:var(--ds-color-blue-pale); opacity:.45; margin-top:var(--ds-space-9); margin-bottom:var(--ds-space-8); }
+.quote-grid { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); column-gap:var(--ds-space-5); }
+.quote-box { grid-column:3 / span 9; }
+.quote-text { font-family:var(--ds-font-display); font-size:var(--ds-type-head); line-height:1.45; color:var(--ds-color-paper); text-wrap:balance; }
+.quote-by { margin-top:var(--ds-space-5); font-size:var(--ds-type-note); letter-spacing:.06em; color:var(--ds-color-blue-pale); }
+.marks { margin-top:var(--ds-space-8); background:var(--ds-color-paper-stain); border-radius:var(--ds-radius-tag); padding:var(--ds-space-5) var(--ds-space-6); }
+.logos { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--ds-space-5); }
+.logos img { height:var(--ds-space-7); width:auto; }
+@media (max-width:860px) {
+ :scope { padding:var(--ds-space-10) var(--ds-space-5); }
+ .top, .quote-grid { grid-template-columns:1fr; }
+ .heading, .hero-stat, .rest, .quote-box { grid-column:auto; }
+ .heading { padding-top:0; }
+ .hero-val { font-size:var(--ds-type-title); }
+ .quote-text { font-size:var(--ds-type-sub); }
+ .marks { padding:var(--ds-space-5); }
+ .logos { justify-content:flex-start; }
+ .logos img { height:var(--ds-space-6); }
+}
+</style><svg class="strip" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L0 11.4L20 11.7L40 11.3L60 11.6L80 12.7L100 13.9L120 18.2L140 14.5L160 15.3L180 15.0L200 12.4L220 14.1L240 11.4L260 9.7L280 11.0L300 10.2L320 10.9L340 9.4L360 8.5L380 6.4L400 6.8L420 6.5L440 7.9L460 7.8L480 6.1L500 8.1L520 9.1L540 7.2L560 7.1L580 7.4L600 6.1L620 7.3L640 7.6L660 6.1L680 6.9L700 8.0L720 9.2L740 9.1L760 8.0L780 7.8L800 9.5L820 11.1L840 10.4L860 12.0L880 13.2L900 11.8L920 10.5L940 12.1L960 11.2L980 12.4L1000 11.0L1000 0Z"/></svg><div class="wrap"><div class="top"><h2 class="heading" data-ds-enter="fade" data-ds-order="0" data-ds-step="fix" data-ds-ease="fix">{{ slots.heading }}</h2>{% if slots.stats.size > 0 %}<div class="hero-stat" data-ds-enter="fade" data-ds-order="1" data-ds-step="expose" data-ds-ease="expose"><span class="hero-val">{{ slots.stats[0] }}</span>{% if slots.statLabels.size > 0 %}<span class="hero-lbl">{{ slots.statLabels[0] }}</span>{% endif %}</div>{% if slots.stats.size > 1 %}<dl class="rest" data-ds-stagger="line">{% for stat in slots.stats %}{% unless forloop.first %}<div class="stat-row" data-ds-enter="fade" data-ds-order="{{ forloop.index0 }}" data-ds-step="fix" data-ds-ease="fix"><dt class="stat-val">{{ stat }}</dt>{% if slots.statLabels.size > forloop.index0 %}<dd class="stat-lbl">{{ slots.statLabels[forloop.index0] }}</dd>{% endif %}</div>{% endunless %}{% endfor %}</dl>{% endif %}{% endif %}</div><div class="rule" data-ds-enter="draw-x" data-ds-order="2" data-ds-step="wash" data-ds-ease="wash"></div>{% unless slots.quote.html contains '></span>' %}<div class="quote-grid"><blockquote class="quote-box" data-ds-enter="fade" data-ds-order="3" data-ds-step="fix" data-ds-ease="fix"><p class="quote-text">{{ slots.quote }}</p>{% unless slots.quoteBy.html contains '></span>' %}<p class="quote-by">{{ slots.quoteBy }}</p>{% endunless %}</blockquote></div>{% endunless %}{% if slots.logos.size > 0 %}<div class="marks" data-ds-enter="fade" data-ds-order="4" data-ds-step="fix" data-ds-ease="fix"><div class="logos">{% for logo in slots.logos %}{{ logo }}{% endfor %}</div></div>{% endif %}</div><svg class="strip flip" viewBox="0 0 1000 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L0 9.8L20 11.2L40 10.4L60 13.1L80 11.8L100 12.5L120 10.9L140 13.8L160 12.1L180 11.5L200 14.0L220 12.8L240 10.2L260 11.4L280 9.6L300 8.9L320 9.8L340 11.0L360 9.2L380 8.1L400 7.5L420 8.8L440 7.4L460 9.6L480 8.2L500 7.6L520 8.9L540 9.4L560 8.0L580 7.2L600 8.6L620 9.3L640 7.9L660 8.5L680 9.1L700 10.4L720 8.8L740 9.7L760 11.2L780 10.5L800 9.9L820 12.3L840 11.4L860 10.8L880 12.6L900 11.1L920 13.4L940 11.9L960 10.6L980 11.5L1000 10.2L1000 0Z"/></svg>
