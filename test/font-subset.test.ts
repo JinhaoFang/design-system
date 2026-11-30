@@ -36,6 +36,25 @@ describe('delivered CJK subsets', () => {
     expect(await readFile(join(fixtures.fontCache, FONT_FILE))).toEqual(original);
   });
 
+  test('the pinned Zhuque license ships a subset and the JadeFoci OFL notice', async () => {
+    const libraryDir = await patchedLibrary((dir) => editJson(join(dir, 'fonts', 'manifest.json'), (manifest) => {
+      manifest.fonts[0].license = {
+        name: 'OFL-1.1',
+        url: 'https://raw.githubusercontent.com/TrionesType/zhuque/005a8d0d620cb1fe2a576620a69daea3cc7477b4/LICENSE.txt',
+      };
+    }));
+    const text = '甲乙发布';
+    const original = await readFile(join(fixtures.fontCache, FONT_FILE));
+    const result = await run(await customWork(box('', text)), { libraryDir });
+    expect(result.exitCode).toBe(0);
+    const { data, face } = await artifactFont(result);
+    expect(data.length).toBeLessThan(original.length / 4);
+    expect([...face.collectUnicodes()]).toEqual(expect.arrayContaining([...text].map((character) => character.codePointAt(0)!)));
+    const license = await readFile(join(result.artifacts.outDir, 'fonts', 'noto-sans-sc-fixture.OFL.txt'), 'utf8');
+    expect(license).toContain('Zhejiang JadeFoci');
+    expect(license).toContain('SIL OPEN FONT LICENSE Version 1.1');
+  });
+
   test('a glyph absent from the original remains missing after subsetting', async () => {
     const result = await run(fixtures.work('font-missing-glyph'));
     const { data, face } = await artifactFont(result);
