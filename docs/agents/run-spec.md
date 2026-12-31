@@ -5,7 +5,7 @@
 - `docs/agents/run-spec.json`：工单脚本要读的值；
 - 本文：配置项的含义，以及脚本用不到、但设计负责人执行时要知道的值。
 
-`run-spec` 和 `setup-run-spec` 从 `JinhaoFang/agent-workflow` 的版本 tag 安装，不进 git，当前是 `workflow-v7`，记在 `skills-lock.json`。安装命令、升级步骤和注意事项见那边的 README；每台跑执行会话的机器各自安装。
+`run-spec`、`setup-run-spec` 和 `ui-design` 从 `JinhaoFang/agent-workflow` 的版本 tag 安装，不进 git，当前是 `workflow-v8.1`，记在 `skills-lock.json`。安装命令、升级步骤和注意事项见那边的 README；每台跑执行会话的机器各自安装。
 
 ## 脚本读取的配置
 
@@ -14,11 +14,11 @@
 | 配置项 | 本仓库的值 | 含义 |
 |---|---|---|
 | `verificationCommand` | `["pnpm", "verify"]` | 完整验证，步骤见 `scripts/verify.ts` 的 `STEPS`。`land` 合并前在 worktree 里运行它（改动全部匹配 `staticOnlyPaths` 时除外），`tickets.ts verify --full` 也用它。 |
-| `installCommand` | `["pnpm", "install", "--frozen-lockfile"]` | 安装命令。`dispatch` 新建 worktree 后运行，`land` 在 rebase 之后、验证之前再运行一次；成功只打印一行结果，失败回放完整输出并以 2 退出，重跑时补完安装。 |
+| `installCommand` | `["pnpm", "install", "--frozen-lockfile"]` | 安装命令。`dispatch`、`run --ref` 新建工作区后运行，`land` 在 rebase 之后、验证之前再运行一次；成功只打印一行结果，失败回放完整输出并以 2 退出，重跑时补完安装。 |
 | `symlinkDirectories` | `["references", ".agents", ".cache"]` | 不进 git、但派出去的 agent 要读的目录。`dispatch` 把它们从主工作区软链接进 worktree，派发指令要求只读使用。本仓库是参考项目、第三方技能（Matt 的技能）和构建要读的字体缓存（`.cache/fonts`）。 |
 | `acceptanceRoot` | `"out/qa"` | 验收产物根目录。每张工单写到下面的 `spec-<S>/<T>/`；`land` 把它复制回主工作区，`cleanup` 整个删掉 `spec-<S>/`。 |
 | `codexSandbox` | `"danger-full-access"` | 工程席位用 Codex 时的权限（旧兼容项）。完全权限让执行者能联网、能用 `gh` 读 issue，测试也要起无头浏览器；其他框架的权限写在个人席位配置里。 |
-| `workTypes` | `{"前端":"预览界面、体系总览页、样张页面这类页面实现"}` | 工作类型词表。工单写一行 `工作类型：前端` 时按席位配置的「前端」档派发；页面实现和检查器、命令这类工具适合的模型不同。 |
+| `workTypes` | `{"前端":"预览界面、体系总览页、样张页面这类页面实现","试跑":"以使用者的身份从真实入口走目标场景"}` | 工作类型词表。工单写一行 `工作类型：前端` 时按席位配置的「前端」档派发；页面实现和检查器、命令这类工具适合的模型不同。「试跑」不写进工单，每批合并后由调研席位用它从 `pnpm ds` 走一遍目标场景，再审查。 |
 | `seats`、`agents` | 不写 | 用哪个框架、模型和并发上限属于个人和本机，写在 `~/.config/agent-workflow/seats.json`；仓库没有硬要求，不覆盖。格式见 `setup-run-spec` 的 `seats.md`，实际值用 `doctor` 看。 |
 | `staticCheckCommand` | `["pnpm", "verify", "--static"]` | 可选。静态检查：`STEPS` 里除测试以外的全部步骤。配了它，派发指令要求执行者开发时只跑相关测试和静态检查，完整验证由 `land` 跑一次。 |
 | `staticOnlyPaths` | `["/*.md", "docs/**/*.md", "docs/reports/*.html"]` | 可选，和 `staticCheckCommand` 一起配。gitignore 写法；一张工单的改动全部匹配时，`land` 和设计工单的 `verify` 只跑静态检查。只列根目录和 `docs/` 下的文档与汇报：`library/craft.md`、`systems/*/SYSTEM.md` 和测试夹具里的 Markdown 会被测试或构建读，改了仍要完整验证。 |

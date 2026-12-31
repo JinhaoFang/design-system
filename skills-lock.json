@@ -69,10 +69,10 @@
     },
     "run-spec": {
       "source": "JinhaoFang/agent-workflow",
-      "ref": "workflow-v7",
+      "ref": "workflow-v8.1",
       "sourceType": "github",
       "skillPath": ".claude/skills/run-spec/SKILL.md",
-      "computedHash": "f3a136339188841310c829a8a347f6bb3d31e31cddcdcf18725f0db60451d736"
+      "computedHash": "ab00cbe78e6fecf529f9883805c331ae19e6edfde6073769e24a2e99f877a27f"
     },
     "setup-matt-pocock-skills": {
       "source": "mattpocock/skills",
@@ -82,10 +82,10 @@
     },
     "setup-run-spec": {
       "source": "JinhaoFang/agent-workflow",
-      "ref": "workflow-v7",
+      "ref": "workflow-v8.1",
       "sourceType": "github",
       "skillPath": ".claude/skills/setup-run-spec/SKILL.md",
-      "computedHash": "857bdf1a884b291a31b5f92a2fca4ff5f0f53f8d5e7e456758f526108ac57220"
+      "computedHash": "437b7c00db391574ceebe535b124c02898d664b1d210a8d5ee1c06090150c444"
     },
     "teach": {
       "source": "mattpocock/skills",
@@ -110,6 +110,13 @@
       "sourceType": "github",
       "skillPath": "skills/engineering/triage/SKILL.md",
       "computedHash": "a683e69163e23630f39c05a50fb9d83a3795a6a6fbd317357669e082cd43a158"
+    },
+    "ui-design": {
+      "source": "JinhaoFang/agent-workflow",
+      "ref": "workflow-v8.1",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/ui-design/SKILL.md",
+      "computedHash": "3dd321cf10a2490daf6862f55e644fac21544d57fecbd887b252169a2c210416"
     },
     "wait-what": {
       "source": "mattpocock/skills",
