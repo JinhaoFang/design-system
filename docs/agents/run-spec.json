@@ -4,7 +4,10 @@
   "symlinkDirectories": ["references", ".agents", ".cache"],
   "acceptanceRoot": "out/qa",
   "codexSandbox": "danger-full-access",
-  "workTypes": { "前端": "预览界面、体系总览页、样张页面这类页面实现" },
+  "workTypes": {
+    "前端": "预览界面、体系总览页、样张页面这类页面实现",
+    "试跑": "以使用者的身份从真实入口走目标场景"
+  },
   "staticCheckCommand": ["pnpm", "verify", "--static"],
   "staticOnlyPaths": ["/*.md", "docs/**/*.md", "docs/reports/*.html"]
 }

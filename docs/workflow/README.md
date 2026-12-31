@@ -24,7 +24,7 @@ spec #S
    role:engineering → 按 issue 号派发 ───────────────────────────→ 读 #T 和 #S，做完、提交（Refs: #T）、写汇报
                      ← 看汇报（TODO(design)、推断清单）、实测验收产物 ←──────────┘
    ready-for-human  → 告诉用户要做什么
- └ 合并、评论验收结论、关闭 #T；每批合并后派审查席位审查；全部关闭后再审一次、开 PR "Closes #S"、写汇报、清理
+ └ 合并、评论验收结论、关闭 #T；每批合并后先试跑，再派审查席位审查；全部关闭后再审一次、开 PR "Closes #S"、写汇报、清理
 ```
 
 ## 什么放在哪里
@@ -39,6 +39,7 @@ spec #S
 |---|---|---|---|
 | 第三方开发技能（Matt 的技能） | `.agents/skills/`，`.claude/skills/` 下放指向它的软链接 | 不进。`skills-lock.json` 记录装了哪些（和 video-studio 相同的 19 个），重装时只装其中列出的技能 | 主会话和派出去的 agent |
 | 执行技能 `run-spec` 和它的接入技能 `setup-run-spec` | `.claude/skills/` 和 `.agents/skills/` | 不进。从 `JinhaoFang/agent-workflow` 安装，版本和来源见 `docs/agents/run-spec.md` | 只有设计负责人；派发层按名称对派出去的 agent 屏蔽 |
+| 界面设计技能 `ui-design` | `.claude/skills/` 和 `.agents/skills/` | 不进，和 `run-spec` 一起安装 | 主会话和派出去的 agent，只用于工具界面和汇报 |
 | 本库的产品技能（方案 7.2 节，第 1 阶段开始写） | 方案定为 `.agents/skills/`，统一加前缀 | 进 | Claude Code 和 Codex |
 
 设计负责人专用的技能不靠目录隔离：主会话可能在 Claude Code、Codex、pi 或 agy 里，`run-spec` 两处都装；派出去的 agent 由派发层按名称屏蔽它们。派发层随 `run-spec` 自带，不再需要 DispatchDock。
