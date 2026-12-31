@@ -14,7 +14,7 @@
 | 配置项 | 本仓库的值 | 含义 |
 |---|---|---|
 | `verificationCommand` | `["pnpm", "verify"]` | 完整验证，步骤见 `scripts/verify.ts` 的 `STEPS`。`land` 合并前在 worktree 里运行它（改动全部匹配 `staticOnlyPaths` 时除外），`tickets.ts verify --full` 也用它。 |
-| `installCommand` | `["pnpm", "install", "--frozen-lockfile"]` | 安装命令。`dispatch`、`run --ref` 新建工作区后运行，`land` 在 rebase 之后、验证之前再运行一次；成功只打印一行结果，失败回放完整输出并以 2 退出，重跑时补完安装。 |
+| `installCommand` | `["pnpm", "install", "--frozen-lockfile"]` | 安装命令。`dispatch`、`run --ref` 新建工作区后运行，`land` 在 rebase 之后、验证之前再运行一次；成功只打印一行结果；失败回放完整输出、非零退出，`dispatch` 和 `land` 保留现场，重跑时补完安装。 |
 | `symlinkDirectories` | `["references", ".agents", ".cache"]` | 不进 git、但派出去的 agent 要读的目录。`dispatch` 把它们从主工作区软链接进 worktree，派发指令要求只读使用。本仓库是参考项目、第三方技能（Matt 的技能）和构建要读的字体缓存（`.cache/fonts`）。 |
 | `acceptanceRoot` | `"out/qa"` | 验收产物根目录。每张工单写到下面的 `spec-<S>/<T>/`；`land` 把它复制回主工作区，`cleanup` 整个删掉 `spec-<S>/`。 |
 | `codexSandbox` | `"danger-full-access"` | 工程席位用 Codex 时的权限（旧兼容项）。完全权限让执行者能联网、能用 `gh` 读 issue，测试也要起无头浏览器；其他框架的权限写在个人席位配置里。 |
